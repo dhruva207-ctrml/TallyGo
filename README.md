@@ -2,7 +2,7 @@
 
 TallyGo tracks group trips, shared expenses, and suggested settlements.
 
-1. Run `npm ci` to install the locked dependencies.
+1. Run `npm install` to install the locked dependencies.
 2. Run `npm run dev`.
 3. Open http://localhost:3000
 
