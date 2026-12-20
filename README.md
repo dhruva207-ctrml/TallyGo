@@ -1,15 +1,15 @@
 # TallyGo
 
-TallyGo tracks group trips, shared expenses, and suggested settlements.
+TallyGo tracks group trips, shared expenses, and suggested settlements. Trip and expense records are stored in Firebase Realtime Database at `users/{uid}/trips/{tripId}`.
 
-2. Create a Firebase project, register a web app, and create a Realtime Database.
-3. In Firebase Console, enable Email/Password and Google in Authentication → Sign-in method.
-4. Copy `.env.example` to `.env.local` and fill in the web app's Firebase configuration values, including the Realtime Database URL.
-5. In Realtime Database → Rules, publish the rules from `database.rules.json`. They restrict each account to its own data under `users/{uid}`; do not use public read/write rules.
-6. Add `localhost` and your deployed host to Firebase Authentication's authorized domains.
+1. Create a Firebase project, register a web app, and create a Realtime Database.
+2. Enable Email/Password and Google under Firebase Authentication's sign-in providers.
+3. Copy `.env.example` to `.env.local` and fill in the Firebase web app configuration, including the Realtime Database URL. Add `GEMINI_API_KEY` to enable the chat assistant.
+4. Publish `database.rules.json` as the Realtime Database rules. They restrict each account to its own data under `users/{uid}`; do not use public read/write rules.
+5. Add `localhost` and the deployed host to Firebase Authentication's authorized domains.
 
 
-Firebase Authentication provides email/password accounts, Google sign-in, protected app routes, and logout. Auth state is shared through React Context. Trips and expenses are stored in Firebase Realtime Database under the signed-in account and update live across that account's sessions. Existing browser-local trip data is imported into the signed-in account's database the first time it connects. Shared trip UI state is managed through React Context.
+Firebase Authentication provides email/password accounts, Google sign-in, protected app routes, and logout. Trip and expense changes are written to Firebase Realtime Database and update live across the signed-in account's sessions. Existing browser-local trip data is imported into the account's database the first time it connects.
 
 Features: trips, members, equal/exact/percentage expense splits, balances, minimum-transfer settlement engine, active-trip HUD, and browser notifications.
 
