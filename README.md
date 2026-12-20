@@ -10,7 +10,7 @@ Tech Stack
 - State Management: React Context API
 - Authentication: Firebase Authentication
 - Database: Firebase Realtime Database
-- AI Integration: Google Gemini API, LangChain
+- Chatbot Implementation: Google Gemini API, LangChain
 - External Data: Public REST API
 - Version Control: Git, GitHub
 - Deployment: Render
