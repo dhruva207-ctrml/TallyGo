@@ -1,12 +1,10 @@
 # Milestone 1 
 
-Status: working assumptions for team review
-
 ## Product goal
 
 TallyGo helps a small travel group record shared trip expenses, understand each member's balance, and calculate a short list of transfers to settle up.
 
-## Users and operating assumptions
+## Users and operating 
 
 - Users can create multiple trips, add named members, record expenses, and choose equal, exact-amount, or percentage splits.
 - One trip can be marked active at a time. The active trip is surfaced in the shared HUD for quick expense entry.
@@ -14,7 +12,7 @@ TallyGo helps a small travel group record shared trip expenses, understand each 
 - Expenses are entered in one currency per trip; the app does not perform currency conversion.
 - The settlement calculation is informational guidance; members still complete payments outside the app.
 
-## Milestone 1 scope
+## scope
 
 1. Establish the responsive trip-list and trip-detail screens.
 2. Create and persist trips and expenses in Firebase Realtime Database.
@@ -22,13 +20,13 @@ TallyGo helps a small travel group record shared trip expenses, understand each 
 4. Centralize shared trip state with React Context API.
 5. Document product assumptions, architecture, design, and acceptance evidence.
 
-## Out of scope for Milestone 1
+## Out of scope 
 
 - Cross-account collaboration, payment processing, receipts/OCR, currency conversion, and export.
 - Editing or deleting trips and changing member rosters after trip creation.
 - Production analytics, deployment, and automated email/push delivery.
 
-## Data and validation assumptions
+## Data and validation 
 
 - A trip requires a non-empty title and at least one non-empty member name.
 - Duplicate member names are removed when a trip is created.
@@ -51,62 +49,20 @@ We reviewed existing expense management applications to understand their feature
 
 1. Product Hunt Products
 
-1.1 Spen
-
-Relevance: High
-
+1 Spen
 - Separate budgets for different trips.
 - Add friends and record shared expenses.
 - Automatically calculates who owes whom.
 - Stores tickets and hotel bookings.
 - Supports offline usage.
 
-1.2 Cinnasplit
-
-Relevance: High
-
+2 Cinnasplit
 - Group expense tracking.
 - Equal and custom bill splitting.
 - Displays individual balances.
 - Designed for trips, families and roommates.
 
-2. Y Combinator
-
-2.1 Coupl
-
-Batch: Summer 2022
-
-- Shared financial management.
-- Joint accounts for couples and families.
-- Shared expense tracking.
-- Payment management.
-
-Not specifically designed for travel, but relevant to shared expense management.
-
-3. Indian Market Competitors
-
-3.1 Bill Breaker
-
-- Trip expense tracking.
-- Unequal expense splitting.
-- UPI settlement calculations.
-- AI receipt scanning.
-
-3.2 Splito
-
-- Shared expense tracking.
-- Receipt scanning.
-- Multiple splitting options.
-- Group expense management.
-
-3.3 TripBudget
-
-- Shared money pools.
-- Multiple currency support.
-- Destination-based budgeting.
-- Real-time collaboration.
-
-4. Conclusion
+Conclusion
 
 Existing applications offer features such as group expense tracking, bill splitting and settlement calculations. TallyGo aims to bring these essential features together in a simple, travel-focused interface where users can record expenses, track individual balances and settle group expenses easily.
 
@@ -115,3 +71,4 @@ Existing applications offer features such as group expense tracking, bill splitt
 - Firebase access depends on correctly configured Realtime Database security rules.
 - Data has no recovery path until an export/backup feature is implemented.
 - Browser notifications require user permission and support.
+

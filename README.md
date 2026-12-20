@@ -1,4 +1,4 @@
-# TallyGo
+﻿# TallyGo
 
 TallyGo tracks group trips, shared expenses, and suggested settlements. Trip and expense records are stored in Firebase Realtime Database at `users/{uid}/trips/{tripId}`.
 
@@ -15,10 +15,10 @@ Features: trips, members, equal/exact/percentage expense splits, balances, minim
 
 
 
-Milestone 1 planning and evidence:
+Milestone 1 :
 
-- [Assumptions](./docs/milestone-1/ASSUMPTIONS.md)
-- [Design and implementation](./docs/milestone-1/DESIGN.md)
-- [GitHub issues](./docs/milestone-1/ISSUES.md)
+- [Assumptions](./docs/milestone-1/PRODUCT-ASSUMPTIONS.md)
+- [Design and implementation](./docs/milestone-1/DESIGN-SYSTEM.md)
 - [Screenshots](./docs/milestone-1/screenshots/)
 - [Wireframes](./docs/milestone-1/wireframes/)
+
