@@ -2,6 +2,10 @@
 
 TallyGo helps a group track shared trip expenses, see each member's balance, and calculate a short list of suggested settlement transfers. The app uses Firebase Authentication and stores trip data under each authenticated user's UID in Firebase Realtime Database.
 
+## Live deployment
+
+TallyGo is deployed on Render: [https://tallygo.onrender.com/](https://tallygo.onrender.com/). The Render service needs the required Firebase configuration and server-side `GEMINI_API_KEY` environment variable for the app and chatbot features.
+
 ## Features
 
 - Create trips with member names and a supported currency (INR, USD, EUR, GBP).
@@ -104,6 +108,4 @@ A public third-party REST API integration is not currently implemented. The chat
 - [Product assumptions and acceptance criteria](./docs/milestone-2/PRODUCT-ASSUMPTIONS.md)
 - [System design](./docs/milestone-2/SYSTEM-DESIGN.md)
 - [Wireframes](./docs/milestone-2/wireframes/)
-
-Milestone 2 docs also call out unfinished full CRUD support for trips and expenses and the missing public REST API integration.
 
