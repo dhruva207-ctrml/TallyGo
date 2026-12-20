@@ -7,7 +7,9 @@ import {
   deleteExpense as removeExpense,
   deleteTrip as removeTrip,
   getTrip as readTrip,
-  migrateLegacyTrips,
+  getTrips,
+  subscribeTrip as subscribeStoredTrip,
+  subscribeTrips,
   setTripActive as updateTripActive,
   subscribeToTrips,
 } from "@/lib/trip-storage";
@@ -18,10 +20,10 @@ const TripContext = createContext(null);
 export function TripProvider({ children }) {
   const { user } = useAuth();
   const [trips, setTrips] = useState([]);
-  const [loadingTrips, setLoadingTrips] = useState(false);
+  const [loadingTrips, setLoadingTrips] = useState(true);
   const [error, setError] = useState("");
 
-  const refreshTrips = useCallback(() => {
+  const refreshTrips = useCallback(async () => {
     if (!user?.uid) {
       setTrips([]);
       setLoadingTrips(false);
@@ -29,52 +31,57 @@ export function TripProvider({ children }) {
       return;
     }
     setLoadingTrips(true);
-    setError("");
+    try {
+      setTrips(getTrips(user.uid));
+      setError("");
+    } catch (loadError) {
+      setError(loadError.message);
+    } finally {
+      setLoadingTrips(false);
+    }
   }, [user?.uid]);
 
   useEffect(() => {
     if (!user?.uid) {
-      refreshTrips();
+      setTrips([]);
+      setLoadingTrips(false);
+      setError("");
       return undefined;
     }
-    let unsubscribe;
-    migrateLegacyTrips(user.uid).catch((migrationError) => setError(migrationError.message));
-    unsubscribe = subscribeToTrips(
-      user.uid,
-      (nextTrips) => {
-        setTrips(nextTrips);
-        setLoadingTrips(false);
-        setError("");
-      },
-      (loadError) => {
-        setError(loadError.message);
-        setLoadingTrips(false);
-      }
-    );
-    return () => unsubscribe?.();
+    refreshTrips();
+    window.addEventListener("storage", refreshTrips);
+    return () => window.removeEventListener("storage", refreshTrips);
   }, [refreshTrips, user?.uid]);
 
-  const createTrip = useCallback(async (input) => {
-    return saveTrip(input, user?.uid);
+  const createTrip = useCallback((input) => {
+    const trip = saveTrip(input, user?.uid);
+    refreshTrips();
+    return trip;
   }, [refreshTrips, user?.uid]);
 
-  const createExpense = useCallback(async (tripId, input) => {
-    return saveExpense(tripId, input, user?.uid);
+  const createExpense = useCallback((tripId, input) => {
+    const expense = saveExpense(tripId, input, user?.uid);
+    refreshTrips();
+    return expense;
   }, [refreshTrips, user?.uid]);
 
-  const deleteExpense = useCallback(async (expenseId) => {
-    return removeExpense(expenseId, user?.uid);
+  const deleteExpense = useCallback((expenseId) => {
+    removeExpense(expenseId, user?.uid);
+    refreshTrips();
   }, [refreshTrips, user?.uid]);
 
-  const deleteTrip = useCallback(async (tripId) => {
-    return removeTrip(tripId, user?.uid);
+  const deleteTrip = useCallback((tripId) => {
+    removeTrip(tripId, user?.uid);
+    refreshTrips();
   }, [refreshTrips, user?.uid]);
 
-  const setTripActive = useCallback(async (tripId, isActive) => {
-    return updateTripActive(tripId, isActive, user?.uid);
+  const setTripActive = useCallback((tripId, isActive) => {
+    const trip = updateTripActive(tripId, isActive, user?.uid);
+    refreshTrips();
+    return trip;
   }, [refreshTrips, user?.uid]);
 
-  const getTrip = useCallback(async (tripId) => readTrip(tripId, user?.uid), [user?.uid]);
+  const getTrip = useCallback((tripId) => readTrip(tripId, user?.uid), [user?.uid]);
 
   const value = useMemo(() => ({
     trips,
@@ -84,11 +91,12 @@ export function TripProvider({ children }) {
     refreshTrips,
     createTrip,
     getTrip,
+    subscribeTrip,
     createExpense,
     deleteExpense,
     deleteTrip,
     setTripActive,
-  }), [trips, loadingTrips, error, refreshTrips, createTrip, getTrip, createExpense, deleteExpense, deleteTrip, setTripActive]);
+  }), [trips, loadingTrips, error, refreshTrips, createTrip, getTrip, subscribeTrip, createExpense, deleteExpense, deleteTrip, setTripActive]);
 
   return <TripContext.Provider value={value}>{children}</TripContext.Provider>;
 }

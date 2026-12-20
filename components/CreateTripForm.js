@@ -15,8 +15,8 @@ export default function CreateTripForm({ onCreated }) {
   const submit = async (event) => {
     event.preventDefault(); setLoading(true); setError("");
     try {
-      const trip = await createTrip({ title, currency, members });
-      onCreated(trip);
+      await createTrip({ title, currency, members });
+      onCreated();
     } catch (err) { setError(err.message); } finally { setLoading(false); }
   };
   const valid = title.trim().length > 0 && members.some((m) => m.trim().length > 0);
