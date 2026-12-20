@@ -9,7 +9,6 @@ import {
   getTrip as readTrip,
   getTrips,
   subscribeTrip as subscribeStoredTrip,
-  subscribeTrips,
   setTripActive as updateTripActive,
 } from "@/lib/trip-storage";
 import { useAuth } from "@/context/AuthContext";
@@ -31,7 +30,7 @@ export function TripProvider({ children }) {
     }
     setLoadingTrips(true);
     try {
-      setTrips(await getTrips(user.uid));
+      setTrips(getTrips(user.uid));
       setError("");
     } catch (loadError) {
       setError(loadError.message);
@@ -47,56 +46,47 @@ export function TripProvider({ children }) {
       setError("");
       return undefined;
     }
-    setLoadingTrips(true);
-    return subscribeTrips(user.uid, (updatedTrips) => {
-      setTrips(updatedTrips
-        .map(({ expenses, ...trip }) => ({
-          ...trip,
-          expenseCount: expenses.length,
-          totalSpent: Math.round((expenses.reduce((total, expense) => total + expense.totalAmount, 0) + Number.EPSILON) * 100) / 100,
-        }))
-        .sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
-      setError("");
-      setLoadingTrips(false);
-    }, (loadError) => {
-      setError(loadError.message);
-      setLoadingTrips(false);
-    });
-  }, [user?.uid]);
+    refreshTrips();
+    window.addEventListener("storage", refreshTrips);
+    return () => window.removeEventListener("storage", refreshTrips);
+  }, [refreshTrips, user?.uid]);
 
-  const createTrip = useCallback(async (input) => {
-    const trip = await saveTrip(input, user?.uid);
-    await refreshTrips();
+  const createTrip = useCallback((input) => {
+    const trip = saveTrip(input, user?.uid);
+    refreshTrips();
     return trip;
   }, [refreshTrips, user?.uid]);
 
-  const createExpense = useCallback(async (tripId, input) => {
-    const expense = await saveExpense(tripId, input, user?.uid);
-    await refreshTrips();
+  const createExpense = useCallback((tripId, input) => {
+    const expense = saveExpense(tripId, input, user?.uid);
+    refreshTrips();
     return expense;
   }, [refreshTrips, user?.uid]);
 
-  const deleteExpense = useCallback(async (expenseId) => {
-    await removeExpense(expenseId, user?.uid);
-    await refreshTrips();
+  const deleteExpense = useCallback((expenseId) => {
+    removeExpense(expenseId, user?.uid);
+    refreshTrips();
   }, [refreshTrips, user?.uid]);
 
-  const deleteTrip = useCallback(async (tripId) => {
-    await removeTrip(tripId, user?.uid);
-    await refreshTrips();
+  const deleteTrip = useCallback((tripId) => {
+    removeTrip(tripId, user?.uid);
+    refreshTrips();
   }, [refreshTrips, user?.uid]);
 
-  const setTripActive = useCallback(async (tripId, isActive) => {
-    const trip = await updateTripActive(tripId, isActive, user?.uid);
-    await refreshTrips();
+  const setTripActive = useCallback((tripId, isActive) => {
+    const trip = updateTripActive(tripId, isActive, user?.uid);
+    refreshTrips();
     return trip;
   }, [refreshTrips, user?.uid]);
 
   const getTrip = useCallback((tripId) => readTrip(tripId, user?.uid), [user?.uid]);
-  const subscribeTrip = useCallback(
-    (tripId, onTrip, onError) => subscribeStoredTrip(tripId, user?.uid, onTrip, onError),
-    [user?.uid],
-  );
+  const subscribeTrip = useCallback((tripId, onUpdate, onError) => {
+    if (!user?.uid) {
+      onError?.(new Error("You must be signed in to access trip data."));
+      return () => {};
+    }
+    return subscribeStoredTrip(tripId, user.uid, onUpdate, onError);
+  }, [user?.uid]);
 
   const value = useMemo(() => ({
     trips,
