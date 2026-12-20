@@ -9,9 +9,7 @@ import {
   getTrip as readTrip,
   getTrips,
   subscribeTrip as subscribeStoredTrip,
-  subscribeTrips,
   setTripActive as updateTripActive,
-  subscribeToTrips,
 } from "@/lib/trip-storage";
 import { useAuth } from "@/context/AuthContext";
 
@@ -82,6 +80,13 @@ export function TripProvider({ children }) {
   }, [refreshTrips, user?.uid]);
 
   const getTrip = useCallback((tripId) => readTrip(tripId, user?.uid), [user?.uid]);
+  const subscribeTrip = useCallback((tripId, onUpdate, onError) => {
+    if (!user?.uid) {
+      onError?.(new Error("You must be signed in to access trip data."));
+      return () => {};
+    }
+    return subscribeStoredTrip(tripId, user.uid, onUpdate, onError);
+  }, [user?.uid]);
 
   const value = useMemo(() => ({
     trips,

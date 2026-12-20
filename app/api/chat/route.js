@@ -172,7 +172,9 @@ export async function POST(request) {
     }
     return NextResponse.json({ reply });
   } catch (error) {
-
+    console.error("Chat request failed:", error);
+    return NextResponse.json(
+      { error: "The chat service is temporarily unavailable. Please try again." },
       { status: 502 },
     );
   }
