@@ -26,7 +26,7 @@ export default function TripPage() {
   const loadTrip = useCallback(async () => {
     try {
       setLoading(true);
-      const data = getTrip(id);
+      const data = await getTrip(id);
       setTrip(data.trip); setExpenses(data.expenses); setError("");
       if (data.trip.isActive) requestNotification(data.trip.title);
     } catch (err) { setError(err.message); } finally { setLoading(false); }
@@ -49,7 +49,7 @@ export default function TripPage() {
     try {
       setToggling(true);
       const next = !trip.isActive;
-      const updatedTrip = setTripActive(id, next);
+      const updatedTrip = await setTripActive(id, next);
       setTrip(updatedTrip);
       if (next) await requestNotification(updatedTrip.title);
     } catch (err) { setError(err.message); } finally { setToggling(false); }
