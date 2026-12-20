@@ -151,7 +151,7 @@ export async function POST(request) {
   try {
     const model = new ChatGoogleGenerativeAI({
       apiKey,
-      model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+
       temperature: 0.2,
       maxOutputTokens: 512,
     });
@@ -172,9 +172,7 @@ export async function POST(request) {
     }
     return NextResponse.json({ reply });
   } catch (error) {
-    console.error("LangChain Gemini request failed:", error?.status || error?.code || error?.name);
-    return NextResponse.json(
-      { error: "The chat service couldn’t answer right now. Please try again later." },
+
       { status: 502 },
     );
   }
