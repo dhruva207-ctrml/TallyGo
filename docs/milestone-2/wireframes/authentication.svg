@@ -1,0 +1,30 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720">
+  <defs>
+    <filter id="sketch" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="13" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="paper" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r="0.35" fill="#8a8178" opacity="0.12"/></pattern>
+  </defs>
+  <rect width="960" height="720" fill="#f8f5ed"/><rect width="960" height="720" fill="url(#paper)"/>
+  <g filter="url(#sketch)" font-family="Comic Sans MS, Segoe Print, cursive" fill="#18181b">
+    <text x="52" y="48" font-size="14" fill="#71717a">TALLYGO / MILESTONE 2 WIREFRAME</text>
+    <text x="52" y="112" font-size="34" font-weight="700">Welcome to TallyGo</text>
+    <text x="52" y="145" font-size="16" fill="#52525b">Sign in to see your trips and shared expenses.</text>
+    <rect x="220" y="185" width="520" height="455" rx="22" fill="#ffffff" stroke="#9a948b" stroke-width="2"/>
+    <text x="264" y="235" font-size="23" font-weight="700">Sign in</text>
+    <text x="264" y="280" font-size="14" font-weight="700">Email</text>
+    <rect x="264" y="294" width="432" height="48" rx="10" fill="#ffffff" stroke="#9a948b" stroke-width="1.5"/>
+    <text x="280" y="324" font-size="14" fill="#71717a">you@example.com</text>
+    <text x="264" y="374" font-size="14" font-weight="700">Password</text>
+    <rect x="264" y="388" width="432" height="48" rx="10" fill="#ffffff" stroke="#9a948b" stroke-width="1.5"/>
+    <text x="280" y="418" font-size="14" fill="#71717a">Enter your password</text>
+    <rect x="264" y="458" width="432" height="48" rx="12" fill="#059669" stroke="#56534f"/>
+    <text x="432" y="488" font-size="15" font-weight="700" fill="#ffffff">Sign in</text>
+    <text x="468" y="535" font-size="13" text-anchor="middle" fill="#71717a">or</text>
+    <rect x="264" y="552" width="432" height="48" rx="12" fill="#ffffff" stroke="#9a948b" stroke-width="1.5"/>
+    <text x="380" y="582" font-size="14" font-weight="700">Continue with Google</text>
+    <text x="480" y="625" text-anchor="middle" font-size="13" fill="#047857">Create an account</text>
+    <text x="480" y="674" text-anchor="middle" font-size="12" fill="#71717a">Loading and sign-in errors appear beside the form.</text>
+  </g>
+</svg>
