@@ -1,0 +1,31 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <defs>
+    <filter id="sketch" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="19" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <pattern id="paper" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r="0.35" fill="#8a8178" opacity="0.12"/></pattern>
+  </defs>
+  <rect width="1200" height="820" fill="#f8f5ed"/><rect width="1200" height="820" fill="url(#paper)"/>
+  <g filter="url(#sketch)" font-family="Comic Sans MS, Segoe Print, cursive" fill="#18181b">
+    <text x="48" y="48" font-size="14" fill="#71717a">TALLYGO / MILESTONE 2 WIREFRAME</text>
+    <rect x="48" y="76" width="1104" height="58" rx="12" fill="#ffffff" stroke="#aaa49b"/>
+    <text x="72" y="111" font-size="14" fill="#52525b">Signed in as member@example.com</text>
+    <rect x="1000" y="88" width="128" height="36" rx="10" fill="#ffffff" stroke="#aaa49b"/><text x="1029" y="112" font-size="13">Log out</text>
+    <text x="48" y="190" font-size="30" font-weight="700">Your trips</text>
+    <rect x="48" y="214" width="680" height="116" rx="16" fill="#ffffff" stroke="#aaa49b" stroke-width="1.5"/>
+    <text x="72" y="254" font-size="20" font-weight="700">Coastal Weekend</text>
+    <text x="72" y="285" font-size="14" fill="#71717a">4 members · INR 8,450.00 spent</text>
+    <text x="72" y="312" font-size="13" fill="#047857">Open trip</text>
+    <rect x="752" y="214" width="400" height="250" rx="16" fill="#ffffff" stroke="#aaa49b" stroke-width="1.5"/>
+    <text x="780" y="253" font-size="18" font-weight="700">Trip planning info</text>
+    <text x="780" y="278" font-size="12" fill="#71717a">Planned public API panel · source label</text>
+    <rect x="780" y="296" width="344" height="42" rx="9" fill="#f4f4f5" stroke="#c7c2b9"/><text x="796" y="322" font-size="13">Loading: retrieving public information…</text>
+    <rect x="780" y="348" width="344" height="42" rx="9" fill="#f4f4f5" stroke="#c7c2b9"/><text x="796" y="374" font-size="13">Empty: no matching results were found.</text>
+    <rect x="780" y="400" width="344" height="42" rx="9" fill="#fff1f2" stroke="#c7c2b9"/><text x="796" y="426" font-size="13">Error: request failed · Retry</text>
+    <text x="48" y="390" font-size="21" font-weight="700">Expense summary</text>
+    <rect x="48" y="414" width="680" height="145" rx="16" fill="#ffffff" stroke="#aaa49b" stroke-width="1.5"/>
+    <text x="72" y="456" font-size="16" font-weight="700">Dinner</text><text x="72" y="484" font-size="13" fill="#71717a">Paid by Asha · split across 4 members</text><text x="72" y="529" font-size="16" font-weight="700">INR 2,400.00</text>
+    <rect x="48" y="585" width="1104" height="120" rx="16" fill="#ecfdf5" stroke="#9aab9e" stroke-width="1.5"/>
+    <text x="76" y="626" font-size="17" font-weight="700">Active trip quick add</text><text x="76" y="658" font-size="14" fill="#52525b">Coastal Weekend · INR 8,450.00 total</text>
+    <rect x="978" y="615" width="146" height="48" rx="12" fill="#059669"/><text x="1010" y="645" font-size="14" font-weight="700" fill="#ffffff">+ Quick Add</text>
+    <text x="600" y="770" text-anchor="middle" font-size="13" fill="#71717a">User and trip details are scoped to the signed-in account.</text>
+  </g>
+</svg>
