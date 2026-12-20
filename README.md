@@ -2,9 +2,12 @@
 
 TallyGo helps a group track shared trip expenses, see each member's balance, and calculate a short list of suggested settlement transfers. The app uses Firebase Authentication and stores trip data under each authenticated user's UID in Firebase Realtime Database.
 
-## Live deployment
+## Live deployments
 
-TallyGo is deployed on Render: [https://tallygo.onrender.com/](https://tallygo.onrender.com/). The Render service needs the required Firebase configuration and server-side `GEMINI_API_KEY` environment variable for the app and chatbot features.
+- **Vercel (recommended for chat):** [https://skillltallygoo.vercel.app/](https://skillltallygoo.vercel.app/)
+- **Render:** [https://tallygo.onrender.com/](https://tallygo.onrender.com/)
+
+Both deployments need the required Firebase configuration and the server-side `GEMINI_API_KEY` environment variable for the app and chatbot features. Use the Vercel deployment for a more responsive chatbot experience.
 
 ## Features
 
@@ -80,7 +83,7 @@ Existing browser-local trip data is imported into the signed-in account the firs
 
 ## Chat assistant
 
-The chat UI sends requests to the app's `POST /api/chat` route. The route validates and limits messages and optional trip context, then calls Google Gemini through LangChain. A response may take 30 seconds to 3 minutes; the interface should keep its pending state visible while waiting. Set `GEMINI_API_KEY` in the server environment to enable responses. Keep secrets server-side. The route currently does not verify a Firebase ID token itself, so server-side user verification is a remaining hardening task before relying on it as an authenticated endpoint.
+The chat UI sends requests to the app's `POST /api/chat` route. The route validates and limits messages and optional trip context, then calls Google Gemini through LangChain. Chat is available on both the [Vercel deployment](https://skillltallygoo.vercel.app/) and the [Render deployment](https://tallygo.onrender.com/); Vercel is the recommended link for a more responsive experience. Gemini response time still depends on the model and request size. Set `GEMINI_API_KEY` in each deployment's server environment to enable responses. Keep secrets server-side. The route currently does not verify a Firebase ID token itself, so server-side user verification is a remaining hardening task before relying on it as an authenticated endpoint.
 
 ## Public REST API status
 
